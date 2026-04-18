@@ -1,0 +1,219 @@
+name: "task4_subject_identification"
+description: "Subject identification task based on multimodal feature vectors"
+task_type: "subject_identification"
+
+data:
+  include_healthy: true
+  include_ill: true
+  source:
+    healthy_data: "./datas/public_release/task4/train/healthy_info"
+    ill_data: "./datas/public_release/task4/train/ill_info"
+  filters:
+    min_samples_per_subject: 1
+
+  test_set:
+    enabled: true
+    healthy_path: "./datas/public_release/task4/test/healthy_info"
+    ill_path: "./datas/public_release/task4/test/ill_info"
+
+feature_selection:
+  method: 'none'
+
+training:
+  cv_folds: 5
+  stratify: true
+  random_state: 42
+
+models:
+  'Linear & Penalized':
+    - name: "LogisticRegression_L1"
+      type: "LogisticRegression"
+      params:
+        random_state: 42
+        max_iter: 1000
+        penalty: 'l1'
+        solver: 'saga'
+        C: 1.0
+        multi_class: "multinomial"
+
+    - name: "LogisticRegression"
+      type: "LogisticRegression"
+      params:
+        random_state: 42
+        max_iter: 1000
+        multi_class: "multinomial"
+        solver: "lbfgs"
+
+    - name: "LogisticRegression_ElasticNet"
+      type: "LogisticRegression"
+      params:
+        random_state: 42
+        max_iter: 1000
+        penalty: 'elasticnet'
+        solver: 'saga'
+        l1_ratio: 0.5
+        multi_class: "multinomial"
+
+    - name: "RidgeClassifier"
+      type: "RidgeClassifier"
+      params:
+        random_state: 42
+        alpha: 1.0
+
+    - name: "PassiveAggressive"
+      type: "PassiveAggressiveClassifier"
+      params:
+        random_state: 42
+        max_iter: 1000
+        C: 1.0
+
+  'Probabilistic & Generative':
+    - name: "LDA"
+      type: "LinearDiscriminantAnalysis"
+      params: {}
+
+    - name: "BernoulliNB"
+      type: "BernoulliNB"
+      params: {}
+
+    - name: "ComplementNB"
+      type: "ComplementNB"
+      params: {}
+
+    - name: "GaussianNB"
+      type: "GaussianNB"
+      params: {}
+
+  'Support Vector Machines':
+    - name: "SVM_Linear"
+      type: "SVC"
+      params:
+        random_state: 42
+        probability: true
+        kernel: 'linear'
+        decision_function_shape: "ovr"
+
+    - name: "SVM_RBF"
+      type: "SVC"
+      params:
+        random_state: 42
+        probability: true
+        kernel: 'rbf'
+        decision_function_shape: "ovr"
+
+    - name: "LinearSVC"
+      type: "LinearSVC"
+      params:
+        random_state: 42
+        max_iter: 2000
+        dual: true
+        multi_class: "ovr"
+
+    - name: "NuSVC"
+      type: "NuSVC"
+      params:
+        random_state: 42
+        probability: true
+        nu: 0.5
+        decision_function_shape: "ovr"
+
+  'Nearest Neighbors':
+    - name: "KNN"
+      type: "KNeighborsClassifier"
+      params:
+        n_neighbors: 3
+
+  'Tree-based & Ensemble':
+    - name: "AdaBoost"
+      type: "AdaBoostClassifier"
+      params:
+        random_state: 42
+        n_estimators: 100
+        learning_rate: 0.5
+
+    - name: "XGBoost"
+      type: "XGBClassifier"
+      params:
+        random_state: 42
+        use_label_encoder: false
+        eval_metric: 'mlogloss'
+        objective: 'multi:softprob'
+        n_estimators: 200
+        max_depth: 6
+        learning_rate: 0.05
+
+    - name: "CatBoost"
+      type: "CatBoostClassifier"
+      params:
+        random_state: 42
+        verbose: 0
+        iterations: 100
+        depth: 6
+        learning_rate: 0.1
+        loss_function: 'MultiClass'
+
+    - name: "RandomForest"
+      type: "RandomForestClassifier"
+      params:
+        random_state: 42
+        n_estimators: 200
+        max_depth: 15
+
+    - name: "LightGBM"
+      type: "LGBMClassifier"
+      params:
+        random_state: 42
+        verbosity: -1
+        min_child_samples: 5
+        num_leaves: 15
+        max_depth: 5
+        n_estimators: 100
+        learning_rate: 0.05
+        objective: 'multiclass'
+
+    - name: "GradientBoosting"
+      type: "GradientBoostingClassifier"
+      params:
+        random_state: 42
+        n_estimators: 100
+
+    - name: "ExtraTrees"
+      type: "ExtraTreesClassifier"
+      params:
+        random_state: 42
+        n_estimators: 100
+
+    - name: "BaggingClassifier"
+      type: "BaggingClassifier"
+      params:
+        random_state: 42
+        n_estimators: 50
+
+    - name: "DecisionTree"
+      type: "DecisionTreeClassifier"
+      params:
+        random_state: 42
+        max_depth: 10
+
+  'Neural Networks':
+    - name: "MLP"
+      type: "MLPClassifier"
+      params:
+        random_state: 42
+        max_iter: 1000
+        hidden_layer_sizes: [100, 50]
+        activation: 'tanh'
+        early_stopping: true
+
+    - name: "Perceptron"
+      type: "Perceptron"
+      params:
+        random_state: 42
+        max_iter: 1000
+
+visualization:
+  generate_plots: false
+  confusion_matrix: true
+  classification_report: true
+  feature_importance: true
+  grouped_roc: true

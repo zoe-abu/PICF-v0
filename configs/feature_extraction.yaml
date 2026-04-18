@@ -1,0 +1,61 @@
+default_fps: 30.0
+activation_threshold_au: 0.15
+smile_intensity_threshold_au12: 0.8
+velocity_threshold_saccade: 0.005
+
+smoothing:
+  enabled: true
+  method: "savgol"
+  window_size: 5
+  polyorder: 2
+  sigma: 1.5
+  targets:
+    landmarks: true
+    aus: false
+    gaze: true
+    pose: false
+
+derivatives:
+  method: "finite_diff"
+  savgol:
+    mode: "interp"
+    velocity:
+      window_length: 3
+      polyorder: 2
+    acceleration:
+      window_length: 3
+      polyorder: 2
+    jerk:
+      window_length: 5
+      polyorder: 4
+
+top_k:
+  mode: "fixed"
+  percentile: 5
+  fixed: 25
+  use_abs: true
+
+epsilon: 1.0e-6
+epsilon_rms: 1.0e-9
+
+enable_modality_savgol: true
+savgol_modalities:
+  gaze:
+    smooth_window_length: 5
+    smooth_polyorder: 2
+    derivative_window_length: 7
+    derivative_polyorder: 2
+    edge_order: 1
+  landmark:
+    smooth_window_length: 9
+    smooth_polyorder: 2
+    derivative_window_length: 11
+    derivative_polyorder: 2
+    edge_order: 1
+  au:
+    smooth_window_length: 7
+    smooth_polyorder: 2
+    derivative_window_length: 9
+    derivative_polyorder: 2
+    edge_order: 1
+

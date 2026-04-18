@@ -1,0 +1,56 @@
+project_name: "comprehensive_depression_analysis"
+version: "1.0.0"
+description: "Comprehensive depression analysis using multimodal features"
+
+data_paths:
+  healthy_data: "./datas/public_release/task2/train/healthy_info"
+  ill_data: "./datas/public_release/task2/train/ill_info"
+
+output_paths:
+  base_output: "./results/experiments_results"
+  models: "./results/models"
+  logs: "./results/logs"
+  plots: "./results/plots"
+
+output_controls:
+  paper_minimal_outputs: true
+  generate_visualizations: false
+  generate_enhanced_analysis: false
+
+config_includes:
+  feature_extraction: "feature_extraction.yaml"
+  feature_groups: "feature_groups.yaml"
+
+tasks:
+  - name: "task2_binary_young"
+    config_file: "task2_binary_young.yaml"
+    enabled: true
+    priority: 2
+    description: "Target-age binary classification (all features)"
+    task_type: "binary_classification"
+
+  - name: "task4_subject_identification"
+    config_file: "task4_subject_identification.yaml"
+    enabled: true
+    priority: 4
+    description: "Subject identification task - all features"
+    task_type: "subject_identification"
+
+global_features:
+  normalize_features: true
+
+global_training:
+  random_state: 42
+  n_jobs: -1
+  verbose: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_logging: true
+  console_logging: true
+
+experiment:
+  run_id: null
+  save_intermediate: true
+  reproducible: true

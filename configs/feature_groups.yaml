@@ -1,0 +1,12 @@
+_default:
+  validate: true
+
+Oculomotor:
+  enabled: true
+
+Morphological:
+  enabled: true
+
+Affective:
+  enabled: true
+

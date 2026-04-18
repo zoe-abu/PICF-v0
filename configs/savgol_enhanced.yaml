@@ -1,0 +1,23 @@
+enable_modality_savgol: true
+
+savgol_modalities:
+  gaze:
+    smooth_window_length: 9
+    smooth_polyorder: 2
+    derivative_window_length: 9
+    derivative_polyorder: 2
+    edge_order: 1
+
+  landmark:
+    smooth_window_length: 11
+    smooth_polyorder: 2
+    derivative_window_length: 11
+    derivative_polyorder: 2
+    edge_order: 1
+
+  au:
+    smooth_window_length: 7
+    smooth_polyorder: 2
+    derivative_window_length: 7
+    derivative_polyorder: 2
+    edge_order: 1

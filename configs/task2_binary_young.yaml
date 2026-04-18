@@ -1,0 +1,238 @@
+name: "task2_binary_young"
+description: "Binary classification between healthy samples and target-age patient samples"
+task_type: "binary_classification"
+
+data:
+  include_healthy: true
+  include_ill: true
+  source:
+    healthy_data: "./datas/public_release/task2/train/healthy_info"
+    ill_data: "./datas/public_release/task2/train/ill_info"
+
+feature_selection:
+  method: 'none'
+
+models:
+  'Linear & Penalized':
+    - name: "LogisticRegression_L1"
+      type: "LogisticRegression"
+      params:
+        random_state: 42
+        max_iter: 1000
+        penalty: 'l1'
+        solver: 'saga'
+        C: 1.0
+
+    - name: "LogisticRegression"
+      type: "LogisticRegression"
+      params:
+        random_state: 42
+        max_iter: 1000
+
+    - name: "LogisticRegression_ElasticNet"
+      type: "LogisticRegression"
+      params:
+        random_state: 42
+        max_iter: 1000
+        penalty: 'elasticnet'
+        solver: 'saga'
+        l1_ratio: 0.5
+
+    - name: "RidgeClassifier"
+      type: "RidgeClassifier"
+      params:
+        random_state: 42
+        alpha: 1.0
+
+    - name: "PassiveAggressive"
+      type: "PassiveAggressiveClassifier"
+      params:
+        random_state: 42
+        max_iter: 1000
+        C: 1.0
+
+  'Probabilistic & Generative':
+    - name: "LDA"
+      type: "LinearDiscriminantAnalysis"
+      params: {}
+
+    - name: "BernoulliNB"
+      type: "BernoulliNB"
+      params: {}
+
+    - name: "ComplementNB"
+      type: "ComplementNB"
+      params: {}
+
+  'Support Vector Machines':
+    - name: "SVM_Linear"
+      type: "SVC"
+      params:
+        random_state: 42
+        probability: true
+        kernel: 'linear'
+
+    - name: "SVM_RBF"
+      type: "SVC"
+      params:
+        random_state: 42
+        probability: true
+        kernel: 'rbf'
+    - name: "LinearSVC"
+      type: "LinearSVC"
+      params:
+        random_state: 42
+        max_iter: 2000
+        dual: true
+
+    - name: "NuSVC"
+      type: "NuSVC"
+      params:
+        random_state: 42
+        probability: true
+        nu: 0.5
+
+  'Tree-based & Ensemble':
+    - name: "AdaBoost"
+      type: "AdaBoostClassifier"
+      params:
+        random_state: 42
+        n_estimators: 100
+        learning_rate: 0.5
+
+    - name: "XGBoost"
+      type: "XGBClassifier"
+      params:
+        random_state: 42
+        use_label_encoder: false
+        eval_metric: 'logloss'
+        n_estimators: 200
+        max_depth: 6
+        learning_rate: 0.05
+
+    - name: "CatBoost"
+      type: "CatBoostClassifier"
+      params:
+        random_state: 42
+        verbose: 0
+        iterations: 100
+        depth: 6
+        learning_rate: 0.1
+
+    - name: "RandomForest"
+      type: "RandomForestClassifier"
+      params:
+        random_state: 42
+        n_estimators: 200
+        max_depth: 15
+
+    - name: "LightGBM"
+      type: "LGBMClassifier"
+      params:
+        random_state: 42
+        verbosity: -1
+        min_child_samples: 5
+        num_leaves: 15
+        max_depth: 5
+        n_estimators: 100
+        learning_rate: 0.05
+
+    - name: "GradientBoosting"
+      type: "GradientBoostingClassifier"
+      params:
+        random_state: 42
+        n_estimators: 100
+
+    - name: "ExtraTrees"
+      type: "ExtraTreesClassifier"
+      params:
+        random_state: 42
+        n_estimators: 100
+
+    - name: "BaggingClassifier"
+      type: "BaggingClassifier"
+      params:
+        random_state: 42
+        n_estimators: 50
+
+    - name: "DecisionTree"
+      type: "DecisionTreeClassifier"
+      params:
+        random_state: 42
+        max_depth: 10
+
+  'Neural Networks':
+    - name: "MLP"
+      type: "MLPClassifier"
+      params:
+        random_state: 42
+        max_iter: 1000
+        hidden_layer_sizes: [100, 50]
+        activation: 'tanh'
+
+    - name: "Perceptron"
+      type: "Perceptron"
+      params:
+        random_state: 42
+        max_iter: 1000
+
+training:
+  test_size: 0.2
+  random_state: 42
+  cross_validation: true
+  cv_folds: 5
+  stratify: true
+
+metrics:
+  - "accuracy"
+  - "precision"
+  - "recall"
+  - "f1"
+  - "auc"
+  - "confusion_matrix"
+
+output:
+  save_models: true
+  save_predictions: false
+  generate_plots: false
+  plot_types: ["roc_curve", "confusion_matrix", "feature_importance"]
+
+visualization:
+  grouped_roc: true
+  model_groups:
+    "Global Linear / Margin-Based Models":
+      - "PassiveAggressive"
+      - "LogisticRegression"
+      - "LDA"
+      - "LinearSVC"
+      - "SVM_Linear"
+      - "Perceptron"
+      - "LogisticRegression_ElasticNet"
+      - "RidgeClassifier"
+      - "LogisticRegression_L1"
+
+    "Moderately Nonlinear Models":
+      - "MLP"
+      - "NuSVC"
+      - "SVM_RBF"
+
+    "Tree-Partition & Ensemble Models":
+      - "RandomForest"
+      - "CatBoost"
+      - "ExtraTrees"
+      - "XGBoost"
+      - "GradientBoosting"
+      - "LightGBM"
+      - "BaggingClassifier"
+      - "AdaBoost"
+      - "DecisionTree"
+
+    "Naive Probabilistic Models":
+      - "ComplementNB"
+      - "BernoulliNB"
+
+  representative_models:
+    "Global Linear / Margin-Based Models": "PassiveAggressive"
+    "Moderately Nonlinear Models": "MLP"
+    "Tree-Partition & Ensemble Models": "RandomForest"
+    "Naive Probabilistic Models": "ComplementNB"
